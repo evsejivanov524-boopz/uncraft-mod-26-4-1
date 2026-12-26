@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "uncraft_mod",
+  "version": "${version}",
+  "name": "Simple Uncraft Mod",
+  "description": "Разбор предметов обратно в ресурсы через команду /uncraft",
+  "authors": ["kistaj"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.kistaj.uncraft.UncraftMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.0",
+    "minecraft": "~26.4",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

@@ -39,7 +39,7 @@ public class UncraftMod implements ModInitializer {
         RecipeManager recipeManager = context.getSource().getServer().getRecipeManager();
         for (RecipeHolder<?> holder : recipeManager.getRecipes()) {
             if (holder.value() instanceof CraftingRecipe recipe) {
-                ItemStack result = recipe.assemble(null, context.getSource().registryAccess());
+                ItemStack result = recipe.assemble(null, context.getSource().getServer().registryAccess());
                 if (!result.isEmpty() && ItemStack.isSameItem(result, heldStack) && heldStack.getCount() >= result.getCount()) {
                     List<Ingredient> ingredients = recipe.placementInfo().ingredients();
                     if (ingredients.isEmpty()) continue;
@@ -49,7 +49,7 @@ public class UncraftMod implements ModInitializer {
                         ingredient.items().findFirst().ifPresent(itemHolder -> {
                             ItemStack returnItem = new ItemStack(itemHolder.value(), 1);
                             if (!player.getInventory().add(returnItem)) {
-                                player.drop(returnItem, false);
+                                player.drop(returnItem, false, null);
                             }
                         });
                     }
